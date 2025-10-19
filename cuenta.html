@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro / Acceso</title>
+    <link rel="stylesheet" href="css/cuenta.css">
+</head>
+<body>
+ <a href="candyland.html" class="back-button">⬅️ Volver al inicio</a>
+<br><br>
+  <div class="card-container">
+  <!-- ICONO DE USUARIO -->
+  <img src="imagen/sesion.png" alt="Icono de usuario" class="user-icon">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-button active" id="register-tab">Registrarse</button>
+  </div>
+
+  <!-- FORMULARIO DE REGISTRO -->
+  <form id="registration-form" class="tab-content active">
+    <div class="form-group">
+      <label for="username-reg">Nombre de usuario o correo electrónico *</label>
+      <input type="text" id="username-reg" required>
+    </div>
+
+    <div class="form-group password-container small-input">
+      <label for="password-reg">Contraseña *</label>
+      <input type="password" id="password-reg" required>
+      <span class="eye-icon" data-target="password-reg">👁</span>
+    </div>
+
+    <div class="form-group password-container small-input">
+      <label for="confirm-password-reg">Confirmar Contraseña *</label>
+      <input type="password" id="confirm-password-reg" required>
+      <span class="eye-icon" data-target="confirm-password-reg">👁</span>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="remember-me-reg">
+      <label for="remember-me-reg">Recuérdame</label>
+    </div>
+
+    <button type="submit" class="main-button">Registrarse</button>
+
+    <a href="#" class="forgot-password">¿Olvidaste la contraseña?</a>
+
+    <div class="separator">OR</div>
+
+    <!-- BOTÓN DE FACEBOOK -->
+    <button type="button" class="facebook-button" id="facebook-btn">
+      <img src="imagen/faebook.jpg" alt="Facebook" class="social-icon">
+      Continuar con Facebook
+    </button>
+
+    <!-- OTROS BOTONES SOCIALES -->
+    <div class="social-buttons">
+      <button type="button" class="social-btn instagram" id="instagram-btn">
+        <img src="imagen/insta.jpg" alt="Instagram" class="social-icon">
+        Instagram
+      </button>
+
+      <button type="button" class="social-btn whatsapp" id="whatsapp-btn">
+        <img src="imagen/wattsap.jpg" alt="WhatsApp" class="social-icon">
+        WhatsApp
+      </button>
+
+      <button type="button" class="social-btn tiktok" id="tiktok-btn">
+        <img src="imagen/tiktok.jpg" alt="TikTok" class="social-icon">
+        TikTok
+      </button>
+    </div>
+  </form>
+</div>
+
+  <!-- MENSAJE DE ÉXITO -->
+  <div id="success-message">
+    ¡Registro exitoso! Ya iniciaste sesión. 🎉
+  </div>
+</div>
+
+<!-- ===== ICONO DE CHAT (FLotante) ===== -->
+<div class="chat-icon" id="chat-btn">💬</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registration-form');
+            const successMessage = document.getElementById('success-message');
+            const eyes = document.querySelectorAll('.eye-icon');
+            const facebookBtn = document.getElementById('facebook-btn');
+            const instagramBtn = document.getElementById('instagram-btn');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            const tiktokBtn = document.getElementById('tiktok-btn');
+            const chatBtn = document.getElementById('chat-btn');
+
+            // Mostrar/Ocultar contraseñas
+            eyes.forEach(icon => {
+                icon.addEventListener('click', () => {
+                    const target = document.getElementById(icon.dataset.target);
+                    if (target.type === "password") {
+                        target.type = "text";
+                        icon.textContent = "🙈";
+                    } else {
+                        target.type = "password";
+                        icon.textContent = "👁";
+                    }
+                });
+            });
+
+            // Validación y simulación de registro
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const username = document.getElementById('username-reg').value;
+                const password = document.getElementById('password-reg').value;
+                const confirmPassword = document.getElementById('confirm-password-reg').value;
+
+                if (username === "" || password === "" || confirmPassword === "") {
+                    alert("Por favor, completa todos los campos requeridos.");
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    alert("Las contraseñas no coinciden.");
+                    return;
+                }
+
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+            });
+
+            // Enlaces sociales
+            facebookBtn.onclick = () => window.open("https://www.facebook.com", "_blank");
+            instagramBtn.onclick = () => window.open("https://www.instagram.com", "_blank");
+            whatsappBtn.onclick = () => window.open("https://wa.me/50300000000", "_blank"); // número editable
+            tiktokBtn.onclick = () => window.open("https://www.tiktok.com", "_blank");
+
+            // Chat flotante (simulación)
+            chatBtn.onclick = () => alert("💬 Iniciando chat con soporte...");
+        });
+    </script>
+</body>
+</html>

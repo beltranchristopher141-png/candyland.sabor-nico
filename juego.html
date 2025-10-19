@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candyland-2D</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    background-color: black;
+  }
+
+  /* 🎥 VIDEO DE FONDO */
+  #bg-video {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(70%);
+  }
+
+  #gameContainer { 
+    position: relative; 
+    width: 100vw; 
+    height: 100vh; 
+    overflow: hidden; 
+    display: none; 
+    touch-action: none;
+  }
+
+  /* 👨‍🍳 CHEF ANIMADO */
+  #player {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    width: 15vw;
+    max-width: 80px;
+    height: auto;
+    transform: translateX(-50%);
+    cursor: pointer;
+    animation: walk 0.6s steps(4) infinite;
+  }
+
+  #player img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  @keyframes walk {
+    0%, 100% { transform: translateX(-50%) scaleX(1); }
+    50% { transform: translateX(-50%) scaleX(1.05); }
+  }
+
+  /* 🍬 DULCES */
+  .sweet {
+    position: absolute;
+    width: 8vw;
+    max-width: 45px;
+    height: auto;
+  }
+  .sweet img { width: 100%; height: auto; object-fit: contain; }
+
+  /* HUD */
+  #score, #coins, #timer {
+    position: absolute;
+    font-size: clamp(14px, 3vw, 22px);
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(28, 213, 173, 0.998);
+  }
+  #score { top: 10px; left: 10px; color: purple; }
+  #coins { top: 40px; left: 10px; color: deeppink; }
+  #timer { top: 10px; left: 50%; transform: translateX(-50%); color: white; }
+
+  /* GAME OVER */
+  #gameOver {
+    display: none;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(18px, 4vw, 30px);
+    color: red;
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  #backButton {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: clamp(16px, 3vw, 20px);
+    background-color: #ff69b4;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #backButton:hover { background-color: #ff1493; }
+
+  /* INICIO */
+  #startScreen {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: clamp(20px, 5vw, 28px);
+    color: red;
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 25px;
+    border-radius: 15px;
+  }
+  #difficultyButtons button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: clamp(16px, 4vw, 20px);
+    cursor: pointer;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 10px;
+    color: black;
+    transition: 0.3s;
+  }
+  #difficultyButtons button:hover { background-color: #ff1493; }
+
+  /* Cuadro flotante al presionar al chef */
+  #chefDialog {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #ff69b4;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: clamp(14px, 3.5vw, 18px);
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  /* Recompensas */
+  #rewardMessage {
+    position: absolute;
+    top: 20%; left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(18px, 4vw, 26px);
+    color: gold;
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 15px 25px;
+    border-radius: 10px;
+    display: none;
+    text-align: center;
+  }
+
+  /* 🎵 BOTÓN DE MÚSICA */
+  #musicBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff69b4;
+    border: none;
+    color: black;
+    font-size: clamp(14px, 3.5vw, 18px);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    z-index: 10;
+  }
+  #musicBtn:hover { background-color: #ff1493; }
+
+</style>
+</head>
+<body>
+
+<!-- 🎥 Video de fondo -->
+<video autoplay muted loop id="bg-video">
+  <source src="video/fondo.mp4" type="video/mp4">
+</video>
+
+<!-- 🎵 Música -->
+<audio id="bgMusic" loop>
+  <source src="musica/ambiente.unknown" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🔈 Música OFF</button>
+
+<!-- 🧁 Pantalla de inicio -->
+<div id="startScreen">
+  <div>🎮 Comenzar Juego 🎮</div>
+  <div id="difficultyButtons">
+    <button onclick="startGame('easy')">Fácil 🍬</button>
+    <button onclick="startGame('medium')">Medio 🍭</button>
+    <button onclick="startGame('hard')">Difícil 🍫</button>
+  </div>
+</div>
+
+<!-- 🍭 Contenedor del juego -->
+<div id="gameContainer">
+  <div id="player" onclick="showChefDialog()">
+    <img src="imagen/chef.jpg" alt="Chef Candy">
+  </div>
+  <div id="chefDialog"></div>
+
+  <div id="score">Puntuación: 0</div>
+  <div id="coins">Monedas: 0</div>
+  <div id="timer">⏳ 00:00</div>
+
+  <div id="rewardMessage"></div>
+
+  <div id="gameOver">
+    ¡Juego Terminado! ☹<br>
+    <button id="backButton" onclick="backToStart()">Volver al inicio 🍰</button>
+  </div>
+</div>
+
+<script>
+let score = 0, coins = 0, gameOver = false;
+let sweetInterval, timerInterval, timeLeft;
+let bonus50Given = false, bonus100Given = false;
+const player = document.getElementById('player');
+const scoreDisplay = document.getElementById('score');
+const coinsDisplay = document.getElementById('coins');
+const gameOverDisplay = document.getElementById('gameOver');
+const startScreen = document.getElementById('startScreen');
+const gameContainer = document.getElementById('gameContainer');
+const timerDisplay = document.getElementById('timer');
+const rewardMessage = document.getElementById('rewardMessage');
+const chefDialog = document.getElementById('chefDialog');
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+let musicPlaying = false;
+bgMusic.volume = 0.5;
+
+const sweetImages = [
+  "./image/dulce1.png",
+  "./image/dulce2.png",
+  "./image/dulce3.png",
+  "./image/dulce4.png",
+];
+
+// 🎮 MOVIMIENTO (teclado y control)
+document.addEventListener("keydown", (event) => {
+  const step = 20;
+  const leftLimit = 0;
+  const rightLimit = window.innerWidth - player.offsetWidth;
+
+  if (["ArrowLeft", "a", "A"].includes(event.key) && player.offsetLeft > leftLimit)
+    player.style.left = player.offsetLeft - step + "px";
+
+  if (["ArrowRight", "d", "D"].includes(event.key) && player.offsetLeft < rightLimit)
+    player.style.left = player.offsetLeft + step + "px";
+
+  if (["w", "W", "ArrowUp"].includes(event.key))
+    player.style.bottom = Math.min(player.offsetTop - step, window.innerHeight - player.offsetHeight) + "px";
+
+  if (["s", "S", "ArrowDown"].includes(event.key))
+    player.style.bottom = Math.max(player.offsetTop + step, 0) + "px";
+});
+
+// 📱 Movimiento táctil
+let touchStartX = null;
+document.addEventListener("touchstart", (e) => {
+  touchStartX = e.touches[0].clientX;
+});
+document.addEventListener("touchmove", (e) => {
+  if (!touchStartX) return;
+  let diff = e.touches[0].clientX - touchStartX;
+  player.style.left = Math.min(Math.max(player.offsetLeft + diff, 0), window.innerWidth - player.offsetWidth) + "px";
+  touchStartX = e.touches[0].clientX;
+});
+
+// 🎮 Control Bluetooth / Gamepad
+function gamepadLoop() {
+  const gamepads = navigator.getGamepads();
+  if (gamepads[0]) {
+    const gp = gamepads[0];
+    const step = 10;
+    const leftLimit = 0;
+    const rightLimit = window.innerWidth - player.offsetWidth;
+
+    const axisX = gp.axes[0];
+    if (axisX < -0.2 && player.offsetLeft > leftLimit)
+      player.style.left = player.offsetLeft - step + "px";
+    if (axisX > 0.2 && player.offsetLeft < rightLimit)
+      player.style.left = player.offsetLeft + step + "px";
+
+    // Botón A para diálogo
+    if (gp.buttons[0].pressed) showChefDialog();
+  }
+  requestAnimationFrame(gamepadLoop);
+}
+gamepadLoop();
+
+function startGame(difficulty) {
+  startScreen.style.display = 'none';
+  gameContainer.style.display = 'block';
+  gameOverDisplay.style.display = 'none';
+  score = 0; coins = 0; gameOver = false;
+  bonus50Given = false; bonus100Given = false;
+  scoreDisplay.textContent = "Puntuación: 0";
+  coinsDisplay.textContent = "Monedas: 0";
+  timerDisplay.textContent = "⏳ 00:00";
+
+  if (musicPlaying) { bgMusic.currentTime = 0; bgMusic.play(); }
+
+  let speed, spawnRate, duration, sweetsPerWave;
+  if (difficulty === "easy") { speed = 3; spawnRate = 1500; duration = 60; sweetsPerWave = 1; }
+  else if (difficulty === "medium") { speed = 5; spawnRate = 1200; duration = 90; sweetsPerWave = 2; }
+  else { speed = 7; spawnRate = 900; duration = 120; sweetsPerWave = 3; }
+
+  timeLeft = duration;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    if (seconds < 10) seconds = "0" + seconds;
+    timerDisplay.textContent = `⏳ ${minutes}:${seconds}`;
+    if (timeLeft <= 0) endGame();
+  }, 1000);
+
+  sweetInterval = setInterval(() => {
+    for (let i = 0; i < sweetsPerWave; i++) createSweet(speed);
+  }, spawnRate);
+}
+
+function createSweet(speed) {
+  if (gameOver) return;
+  const sweet = document.createElement("div");
+  sweet.classList.add("sweet");
+  sweet.style.left = Math.random() * (window.innerWidth - 40) + "px";
+  let img = document.createElement("img");
+  img.src = sweetImages[Math.floor(Math.random() * sweetImages.length)];
+  sweet.appendChild(img);
+  gameContainer.appendChild(sweet);
+
+  let fall = setInterval(() => {
+    if (gameOver) { clearInterval(fall); sweet.remove(); return; }
+    sweet.style.top = (sweet.offsetTop + speed) + "px";
+
+    if (sweet.offsetTop > window.innerHeight - 60 &&
+        sweet.offsetLeft > player.offsetLeft - 30 &&
+        sweet.offsetLeft < player.offsetLeft + 60) {
+
+      score++; coins++;
+      scoreDisplay.textContent = "Puntuación: " + score;
+      coinsDisplay.textContent = "Monedas: " + coins;
+      sweet.remove(); clearInterval(fall);
+
+      if (coins >= 50 && !bonus50Given) {
+        bonus50Given = true;
+        showReward("🎉 ¡Has alcanzado 50 monedas!");
+      }
+      if (coins >= 100 && !bonus100Given) {
+        bonus100Given = true;
+        showReward("🎨 ¡Has alcanzado 100 monedas!");
+      }
+    }
+
+    if (sweet.offsetTop > window.innerHeight) { sweet.remove(); clearInterval(fall); }
+  }, 20);
+}
+
+function showReward(text) {
+  rewardMessage.textContent = text;
+  rewardMessage.style.display = 'block';
+  setTimeout(() => { rewardMessage.style.display = 'none'; }, 3000);
+}
+
+function endGame() {
+  gameOver = true;
+  clearInterval(sweetInterval);
+  clearInterval(timerInterval);
+  bgMusic.pause();
+  gameOverDisplay.style.display = "block";
+}
+
+function backToStart() {
+  gameContainer.style.display = "none";
+  gameOverDisplay.style.display = "none";
+  startScreen.style.display = "block";
+}
+
+function showChefDialog() {
+  const frases = [
+    "👨‍🍳 ¡Soy el Chef Candy! 🍬",
+    "✨ ¡Atrapa los dulces antes que caigan!",
+    "🎁 ¡No olvides tus recompensas!",
+    "🍭 ¡Sigue jugando para crear tu dulce personalizado!"
+  ];
+  const random = frases[Math.floor(Math.random() * frases.length)];
+  chefDialog.textContent = random;
+  chefDialog.style.display = 'block';
+  setTimeout(() => { chefDialog.style.display = 'none'; }, 4000);
+}
+
+function toggleMusic() {
+  if (!musicPlaying) {
+    bgMusic.play();
+    musicBtn.textContent = "🔊 Música ON";
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = "🔈 Música OFF";
+  }
+  musicPlaying = !musicPlaying;
+}
+</script>
+</body>
+</html>

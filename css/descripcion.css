@@ -1,0 +1,159 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffe0f7, #f5c2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.product-detail {
+  width: 90%;
+  max-width: 900px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 102, 204, 0.3);
+  padding: 30px;
+  text-align: center;
+}
+
+.product-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-image {
+  width: 80%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(255, 102, 204, 0.2);
+}
+
+.product-info h1 {
+  color: #c56cf0;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 1.5em;
+  color: #ff4fa8;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.add-cart, .back-button {
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.add-cart {
+  background: #ff4dd2;
+  color: white;
+}
+
+.add-cart:hover {
+  background: #e53cb8;
+  transform: scale(1.05);
+}
+
+.back-button {
+  background: #f3e3ff;
+  color: #7b3fe4;
+  display: inline-block;
+}
+
+.back-button:hover {
+  background: #e4d1ff;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .product-container {
+    flex-direction: row;
+    text-align: left;
+  }
+  .product-image {
+    width: 45%;
+    margin-right: 30px;
+  }
+  .product-info {
+    flex: 1;
+  }
+}
+
+.product-image {
+  width: 100%;
+  max-width: 400px; /* ajusta según tu diseño */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto flotante al pasar el cursor */
+.product-image:hover {
+  transform: translateY(-10px); /* sube la imagen */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* sombra para efecto 3D */
+  cursor: pointer;
+}
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  display: block;
+  position: relative;
+  animation: shine 2s infinite;
+}
+
+/* Animación de brillo */
+@keyframes shine {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Opcional: también brillo en el texto */
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d13030;
+  background: linear-gradient(90deg, #fff, #ffecb3, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shine 2s infinite;
+}
+
+@keyframes text-shine {
+  0%, 100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}

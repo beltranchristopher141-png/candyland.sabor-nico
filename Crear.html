@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crea tu dulce</title>
+  <link rel="stylesheet" href="css/Crear.css" />
+  <link rel="stylesheet" href="css/candyland.css" />
+  <link rel="icon" href="imagen/candy logo.png" />
+</head>
+<!-- MENÚ SUPERIOR -->
+  <nav class="menu-links" id="menuLinks">
+      <a href="juego.html">juego</a>
+      <a href="cuenta.html">Cuenta</a>
+      <a href="contact.html">Contacto</a>
+    </nav>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="logo">
+      <a href="#" id="logo-link" class="brand">
+        <img src="imagen/candy logo.png" alt="CandyLand Logo" />
+        <span class="brand-name">CandyLand</span>
+      </a>
+    </div>
+
+    <div class="search-wrap" id="product-search">
+      <input id="nav-search" type="search" placeholder="Buscar productos..." />
+      <button id="search-btn">Buscar</button>
+    </div>
+<!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Panel lateral hamburguesa -->
+  <nav class="side-nav" id="sideNav">
+    <a href="candyland.html" class="nav-icon">
+      <span class="icon">🏠</span>
+      <span class="label">Inicio</span>
+    </a>
+    <a href="about.html" class="nav-icon">
+      <span class="icon">👩‍🍳</span>
+      <span class="label">Nosotros</span>
+    </a>
+    <a href="products.html" class="nav-icon">
+      <span class="icon">🍰</span>
+      <span class="label">Productos</span>
+    </a>
+    <a href="Crear.html" class="nav-icon">
+      <span class="icon">🍭</span>
+      <span class="label">Crear</span>
+    </a>
+    <a href="contact.html" class="nav-icon">
+      <span class="icon">📞</span>
+      <span class="label">Contacto</span>
+    </a>
+     <a href="cuenta.html" class="nav-icon">
+      <span class="icon">👤</span>
+      <span class="label">Registrarse</span>
+    </a>
+    <a href="juego.html" class="nav-icon">
+      <span class="icon">🎮</span>
+      <span class="label">Juego</span>
+    </a>
+  </nav>
+
+  <!-- Nombre del catálogo -->
+  <div class="side-label" id="sideLabel"></div>
+   
+  </header>
+
+  <!-- ================= TÍTULO ================= -->
+  <section class="page-title">
+    <h1>🍭 Crea tu propio dulce 🍬</h1>
+  </section>
+
+  <!-- ================= CONTENIDO ================= -->
+  <div class="creator-container">
+    <h2>Personaliza tu dulce paso a paso</h2>
+
+    <label for="base">1️⃣ Elige la base:</label>
+    <select id="base">
+      <option value="chocolate">Chocolate 🍫</option>
+      <option value="vainilla">Vainilla 🍦</option>
+      <option value="fresa">Fresa 🍓</option>
+      <option value="caramelo">Caramelo 🍮</option>
+    </select>
+
+    <label for="sabor">2️⃣ Selecciona el sabor:</label>
+    <select id="sabor">
+      <option value="menta">Menta 🌿</option>
+      <option value="frambuesa">Frambuesa 🍇</option>
+      <option value="limon">Limón 🍋</option>
+      <option value="nube">Nube ☁️</option>
+    </select>
+
+    <label for="topping">3️⃣ Agrega un topping:</label>
+    <select id="topping">
+      <option value="chispas">Chispas de colores 🌈</option>
+      <option value="nueces">Nueces 🥜</option>
+      <option value="chocolate">Chispas de chocolate 🍪</option>
+      <option value="gomitas">Gomitas 🍬</option>
+    </select>
+
+    <label for="decoracion">4️⃣ Escoge el color de decoración:</label>
+    <input type="color" id="decoracion" value="#ff99cc" />
+
+    <!-- PREVIEW -->
+    <div class="preview">
+      <h3>🧁 Vista previa:</h3>
+      <div class="sweet-preview" id="sweetPreview">
+        <img id="sweetImage" src="imagen/dulce5.jpeg" alt="Tu dulce" />
+      </div>
+      <p id="sweetDescription">
+        Selecciona tus ingredientes para crear algo dulce y delicioso 🍩
+      </p>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="buttons">
+      <button onclick="mostrarDulce()">Ver mi dulce 🍬</button>
+      <button onclick="reiniciar()">Reiniciar 🔄</button>
+      <button onclick="guardarDulce()">Guardar dulce 💾</button>
+    </div>
+  </div>
+
+  <!-- ================= DULCES DE OTROS USUARIOS ================= -->
+  <section class="user-sweets">
+  <h2>🎉 Dulces creados por otros usuarios</h2>
+  <div class="sweets-grid">
+    <div class="sweet-card" data-desc="Chocolate con chispas 🌈, delicioso y colorido">
+      <img src="imagen/dulce1.jpg" alt="Dulce de Ana" />
+      <p><strong>Ana:</strong> Chocolate con chispas 🌈</p>
+      <button onclick="mostrarDescripcion(this)">🛒 Seleccionar</button>
+    </div>
+
+    <div class="sweet-card" data-desc="Vainilla con gomitas 🍬, divertido y dulce">
+      <img src="imagen/dulce2.webp" alt="Dulce de Luis" />
+      <p><strong>Luis:</strong> Vainilla con gomitas 🍬</p>
+      <button onclick="mostrarDescripcion(this)">🛒 Seleccionar</button>
+    </div>
+
+    <div class="sweet-card" data-desc="Fresa con nueces 🥜, combinación perfecta">
+      <img src="imagen/dulce3.jpg" alt="Dulce de Carla" />
+      <p><strong>Carla:</strong> Fresa con nueces 🥜</p>
+      <button onclick="mostrarDescripcion(this)">🛒 Seleccionar</button>
+    </div>
+
+    <div class="sweet-card" data-desc="Limón con chispas de chocolate 🍪, cítrico y dulce">
+      <img src="imagen/dulce4.jpeg" alt="Dulce de Pedro" />
+      <p><strong>Pedro:</strong> Limón con chispas de chocolate 🍪</p>
+      <button onclick="mostrarDescripcion(this)">🛒 Seleccionar</button>
+    </div>
+  </div>
+
+  <!-- Contenedor para la descripción -->
+  <div id="descripcionProducto" class="descripcion-producto">
+    <p id="textoDescripcion"></p>
+    <button onclick="cerrarDescripcion()">Cerrar ❌</button>
+  </div>
+</section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+  <div class="footer-container">
+    <!-- Sección de contacto -->
+    <div class="footer-section">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: Calle Dulce #45, Ciudad Repostera</p>
+      <p>📞 Tel: +503 7890-1234</p>
+      <p>✉️ Email: contacto@candyland.com</p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-icons">
+        <a href="https://wa.me/50378901234" target="_blank" aria-label="WhatsApp">
+          <img src="imagen/wattsap.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@sweetbites" target="_blank" aria-label="TikTok">
+          <img src="imagen/tiktok.jpg" alt="TikTok">
+        </a>
+        <a href="https://facebook.com/sweetbites" target="_blank" aria-label="Facebook">
+          <img src="imagen/faebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com/sweetbites" target="_blank" aria-label="Instagram">
+          <img src="imagen/insta.jpg" alt="Instagram">
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ICONO DEL CARRITO (FLotante) -->
+<div class="chat-icon" id="cart-btn">🛒</div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> candyland — Todos los derechos reservados 🍰</p>
+  </div>
+</footer>
+
+  <script src="js/Crear.js"></script>
+</body>
+</html>
+<script>
+  function mostrarDulce() {
+  const base = document.getElementById("base").value;
+  const sabor = document.getElementById("sabor").value;
+  const topping = document.getElementById("topping").value;
+  const color = document.getElementById("decoracion").value;
+  const sweetPreview = document.getElementById("sweetPreview");
+  const sweetDesc = document.getElementById("sweetDescription");
+  const sweetImg = document.getElementById("sweetImage");
+
+  sweetPreview.style.backgroundColor = color;
+  sweetImg.src = `image/${base}.png`;
+
+  sweetDesc.textContent = `Tu dulce es de base ${base}, sabor ${sabor}, con topping de ${topping}. ¡Qué delicia! 🍭`;
+}
+
+  const cartBtn = document.getElementById('cart-btn');
+
+  cartBtn.addEventListener('click', () => {
+    // Redirige al carrito
+    window.location.href = 'carrito.html';
+  });
+
+function reiniciar() {
+  document.getElementById("base").value = "chocolate";
+  document.getElementById("sabor").value = "menta";
+  document.getElementById("topping").value = "chispas";
+  document.getElementById("decoracion").value = "#ff99cc";
+  document.getElementById("sweetPreview").style.backgroundColor = "#fff";
+  document.getElementById("sweetImage").src = "image/dulce1.png";
+  document.getElementById("sweetDescription").textContent =
+    "Selecciona tus ingredientes para crear algo dulce y delicioso 🍩";
+}
+function guardarDulce() {
+    // Ejemplo de dulce
+    const dulce = {
+        nombre: "Chocolate con chispas",
+        precio: 5.99
+    };
+
+    // Obtenemos el carrito actual de localStorage
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    // Agregamos el dulce
+    carrito.push(dulce);
+
+    // Guardamos de nuevo en localStorage
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    alert(`${dulce.nombre} agregado al carrito`);
+}
+function guardarDulce() {
+  const base = document.getElementById("base").value;
+  const sabor = document.getElementById("sabor").value;
+  const topping = document.getElementById("topping").value;
+  const color = document.getElementById("decoracion").value;
+
+  const dulce = { base, sabor, topping, color, img: `image/${base}.png` };
+  localStorage.setItem("dulcePersonalizado", JSON.stringify(dulce));
+  alert("🎁 ¡Tu dulce personalizado se ha guardado con éxito!");
+}
+
+function agregarAlCarrito(nombre, imagen) {
+  const item = { nombre, imagen };
+  localStorage.setItem("dulceSeleccionado", JSON.stringify(item));
+  alert(`🛒 Has agregado "${nombre}" al carrito!`);
+}
+
+function mostrarDescripcion(btn) {
+  const card = btn.closest(".sweet-card");
+  const descripcion = card.getAttribute("data-desc");
+
+  const contenedor = document.getElementById("descripcionProducto");
+  const texto = document.getElementById("textoDescripcion");
+
+  texto.textContent = descripcion;
+  contenedor.style.display = "block";
+}
+
+function cerrarDescripcion() {
+  document.getElementById("descripcionProducto").style.display = "none";
+}
+// === Logo recarga ===
+  const logo = document.getElementById("logo-link");
+  if (logo) {
+    logo.addEventListener("click", e => {
+      e.preventDefault();
+      window.location.reload();
+    });
+  }
+  
+  const hamburger = document.getElementById('hamburger');
+  const sideNav = document.getElementById('sideNav');
+  const sideLabel = document.getElementById('sideLabel');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    sideNav.classList.toggle('open');
+    document.body.classList.toggle('menu-open');
+
+    // Muestra o esconde la etiqueta
+    if (sideNav.classList.contains('open')) {
+      sideLabel.classList.add('show');
+      sideLabel.textContent = "Menu";
+    } else {
+      sideLabel.classList.remove('show');
+    }
+  });
+
+  // Cerrar el menú al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    if (
+      !sideNav.contains(e.target) &&
+      !hamburger.contains(e.target) &&
+      sideNav.classList.contains('open')
+    ) {
+      sideNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      sideLabel.classList.remove('show');
+      document.body.classList.remove('menu-open');
+    }
+  });
+
+</script>

@@ -1,0 +1,543 @@
+/* ======== ESTILOS GENERALES ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #ffb6f9, #e8b8ff, #f9e3ff);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ======== HEADER SUPERIOR ======== */
+.header {
+  width: 100%;
+  background: #d36bff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 45px;
+  margin-right: 10px;
+}
+
+.brand-name {
+  font-weight: bold;
+  font-size: 1.3em;
+  color: white;
+}
+
+/* ======== BUSCADOR ======== */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-wrap input {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  width: 180px;
+}
+
+.search-wrap button {
+  background: white;
+  color: #d36bff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search-wrap button:hover {
+  background: #f7e3ff;
+}
+
+/* ======== MENÚ HAMBURGUESA ======== */
+.hamburger {
+  width: 28px;
+  height: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+}
+
+/* ======== PANEL LATERAL ======== */
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: -230px;
+  width: 220px;
+  height: 100%;
+  background: #c05bff;
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.side-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05em;
+  transition: background 0.3s;
+}
+
+.side-nav a:hover {
+  background: #ae49e6;
+}
+
+.side-nav.active {
+  left: 0;
+}
+
+/* ======== CONTENEDOR DEL FORMULARIO ======== */
+.container {
+  background: white;
+  width: 420px;
+  max-width: 90%;
+  margin: 120px auto 60px;
+  padding: 30px 40px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+}
+
+/* ICONO DE USUARIO */
+.user-icon {
+  width: 90px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  background: #f3d2ff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 12px;
+  margin: 0 5px;
+  color: #7b1fa2;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.tab-button.active,
+.tab-button:hover {
+  background: #d36bff;
+  color: white;
+}
+
+/* FORMULARIO */
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #d36bff;
+  outline: none;
+}
+
+/* MOSTRAR CONTRASEÑA */
+.password-container {
+  position: relative;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 35px;
+  cursor: pointer;
+  font-size: 1.1em;
+}
+
+/* CHECKBOX */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.checkbox-group input {
+  transform: scale(1.1);
+}
+
+/* BOTÓN PRINCIPAL */
+.main-button {
+  background: #d36bff;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  display: block;
+  position: relative;
+  animation: shine 2s infinite;
+}
+
+/* Animación de brillo */
+@keyframes shine {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Opcional: también brillo en el texto */
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d13030;
+  background: linear-gradient(90deg, #fff, #ffecb3, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shine 2s infinite;
+}
+
+@keyframes text-shine {
+  0%, 100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}
+
+.main-button:hover {
+  background: #b84eff;
+}
+
+/* OLVIDÉ CONTRASEÑA */
+.forgot-password {
+  display: inline-block;
+  margin: 10px 0;
+  color: #7b1fa2;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* SEPARADOR */
+.separator {
+  margin: 15px 0;
+  color: #888;
+  font-weight: 600;
+}
+
+/* BOTÓN FACEBOOK */
+.facebook-button {
+  background: #4267B2;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.facebook-button:hover {
+  background: #35508c;
+}
+
+.social-icon {
+  width: 22px;
+}
+
+/* OTROS BOTONES SOCIALES */
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-btn {
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.social-btn:hover {
+  transform: scale(1.05);
+}
+
+.instagram {
+  background: linear-gradient(45deg, #feda75, #d62976, #962fbf);
+}
+
+.whatsapp {
+  background: #25D366;
+}
+
+.tiktok {
+  background: linear-gradient(90deg, #25F4EE, #000000, #FE2C55);
+}
+
+/* MENSAJE DE ÉXITO */
+#success-message {
+  display: none;
+  color: #7b1fa2;
+  font-weight: bold;
+  background: #f3d2ff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* CHAT FLOTANTE */
+.chat-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #d36bff;
+  color: white;
+  font-size: 1.6em;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.chat-icon:hover {
+  transform: scale(1.1);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .search-wrap {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .container {
+    width: 95%;
+    margin-top: 150px;
+    padding: 25px;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #dc25c1, #33a1a2);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre el ícono y el texto */
+}
+
+.back-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, #ff4b4b, #ffb347);
+}
+
+.back-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.card-container {
+    max-width: 380px;
+    background-color: #fff;
+    margin: 50px auto;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.user-icon {
+    display: block;
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    border-radius: 5px 5px 0 0;
+    transition: background-color 0.3s;
+    margin: 0 2px;
+}
+
+.tab-button.active {
+    background-color: #ffd700; /* Color destacado para registro */
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.main-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.main-button:hover {
+    background-color: #ff4757;
+    transform: translateY(-2px);
+}
+
+.facebook-button, .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.facebook-button:hover, .social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+}

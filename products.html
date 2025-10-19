@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>  Productos - CandyLand</title>
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/candyland.css">
+  <link rel="icon" href="imagen/candy logo.png">
+</head>
+<body>
+  <!-- MENÚ SUPERIOR -->
+  <nav class="menu-links" id="menuLinks">
+      <a href="juego.html">juego</a>
+      <a href="cuenta.html">Cuenta</a>
+      <a href="contact.html">Contacto</a>
+    </nav>
+  <header class="header">
+  <!-- LOGO + NOMBRE -->
+  <div class="logo">
+    <a href="#" id="logo-link" class="brand">
+      <img src="imagen/candy logo.png" alt="CandyLand Logo">
+      <span class="brand-name">CandyLand</span>
+    </a>
+  </div>
+<div class="search-wrap" id="product-search">
+      <input id="nav-search" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+      <button id="search-btn">Buscar</button>
+    </div>
+<br><br>
+<br>
+ <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Panel lateral hamburguesa -->
+  <nav class="side-nav" id="sideNav">
+    <a href="candyland.html" class="nav-icon">
+      <span class="icon">🏠</span>
+      <span class="label">Inicio</span>
+    </a>
+    <a href="about.html" class="nav-icon">
+      <span class="icon">👩‍🍳</span>
+      <span class="label">Nosotros</span>
+    </a>
+    <a href="products.html" class="nav-icon">
+      <span class="icon">🍰</span>
+      <span class="label">Productos</span>
+    </a>
+    <a href="Crear.html" class="nav-icon">
+      <span class="icon">🍭</span>
+      <span class="label">Crear</span>
+    </a>
+    <a href="contact.html" class="nav-icon">
+      <span class="icon">📞</span>
+      <span class="label">Contacto</span>
+    </a>
+     <a href="cuenta.html" class="nav-icon">
+      <span class="icon">👤</span>
+      <span class="label">Registrarse</span>
+    </a>
+    <a href="juego.html" class="nav-icon">
+      <span class="icon">🎮</span>
+      <span class="label">Juego</span>
+    </a>
+  </nav>
+
+  <!-- Nombre del catálogo -->
+  <div class="side-label" id="sideLabel"></div>
+  <br><br>
+   <!-- ICONO DEL CARRITO (FLotante) -->
+<div class="chat-icon" id="cart-btn">🛒</div>
+
+  </header>
+  <main class="products-container">
+    <h1>🍬 Nuestros Productos</h1>
+<br><br>
+    <div class="product-grid" id="product-grid">
+
+      <!-- Producto 1 -->
+      <div class="product-card">
+        <img src="imagen/producto1.jpg" alt="Tarta de Fresa">
+        <h3>Tarta de Fresa</h3>
+        <p>Deliciosa tarta con crema y fresas frescas.</p>
+        <p class="price">$15.99</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto1.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card">
+        <img src="imagen/producto2.jpg" alt="Cupcakes de Chocolate">
+        <h3>Cupcakes de Chocolate</h3>
+        <p>Suaves y esponjosos con cobertura dulce.</p>
+        <p class="price">$9.99</p>
+        <div class="buttons">
+         <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto2.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card">
+        <img src="imagen/producto3.jpg" alt="Galletas Decoradas">
+        <h3>Galletas Decoradas</h3>
+        <p>Perfectas para fiestas y regalos.</p>
+        <p class="price">$12.50</p>
+        <div class="buttons">
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto3.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="product-card">
+        <img src="imagen/producto4.jpg" alt="Box de Mini Dulces">
+        <h3>Box de Mini Dulces</h3>
+        <p>Surtido de mini dulces y bombones.</p>
+        <p class="price">$20.00</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto4.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="product-card">
+        <img src="imagen/producto5.jpg" alt="Donas Glaseadas">
+        <h3>Donas Glaseadas</h3>
+        <p>Esponjosas donas cubiertas con glaseado rosa.</p>
+        <p class="price">$8.00</p>
+        <div class="buttons">
+         <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto5.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 6 -->
+      <div class="product-card">
+        <img src="imagen/producto6.jpg" alt="Brownies Caseros">
+        <h3>Brownies Caseros</h3>
+        <p>Suaves, húmedos y llenos de sabor a chocolate.</p>
+        <p class="price">$10.50</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto6.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 7 -->
+      <div class="product-card">
+        <img src="imagen/producto7.jpg" alt="Macarons de Frambuesa">
+        <h3>Macarons de Frambuesa</h3>
+        <p>Delicados bocados franceses con sabor frutal.</p>
+        <p class="price">$14.00</p>
+        <div class="buttons">
+         <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto7.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 8 -->
+      <div class="product-card">
+        <img src="imagen/producto8.jpg" alt="Trufas de Cacao">
+        <h3>Trufas de Cacao</h3>
+        <p>Pequeñas esferas con relleno suave y sabor intenso.</p>
+        <p class="price">$11.75</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto8.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 9 -->
+      <div class="product-card">
+        <img src="imagen/producto10.jpg" alt="Pastel Arcoíris">
+        <h3>Pastel Arcoíris</h3>
+        <p>Colorido y esponjoso, ideal para celebraciones.</p>
+        <p class="price">$22.99</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto9.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 10 -->
+      <div class="product-card">
+        <img src="imagen/producto11.jpg" alt="Caramelos de Fruta">
+        <h3>Caramelos de Fruta</h3>
+        <p>Dulces duros con sabor a frutas naturales.</p>
+        <p class="price">$5.99</p>
+        <div class="buttons">
+         <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto10.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 11 -->
+      <div class="product-card">
+        <img src="imagen/producto12.jpg" alt="Cupcakes de Vainilla">
+        <h3>Cupcakes de Vainilla</h3>
+        <p>Con cobertura cremosa y toques de confites.</p>
+        <p class="price">$9.50</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto11.html'">➕ Más info</button>
+        </div>
+      </div>
+
+      <!-- Producto 12 -->
+      <div class="product-card">
+        <img src="imagen/producto13.jpg" alt="Chocolates Rellenos">
+        <h3>Chocolates Rellenos</h3>
+        <p>Suaves por fuera, cremosos por dentro.</p>
+        <p class="price">$13.00</p>
+        <div class="buttons">
+          <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+<button class="more-info" onclick="location.href='producto12.html'">➕ Más info</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-container">
+    <!-- Sección de contacto -->
+    <div class="footer-section">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: Calle Dulce #45, Ciudad Repostera</p>
+      <p>📞 Tel: +503 7890-1234</p>
+      <p>✉️ Email: contacto@candyland.com</p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-icons">
+        <a href="https://wa.me/50378901234" target="_blank" aria-label="WhatsApp">
+          <img src="imagen/wattsap.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@sweetbites" target="_blank" aria-label="TikTok">
+          <img src="imagen/tiktok.jpg" alt="TikTok">
+        </a>
+        <a href="https://facebook.com/sweetbites" target="_blank" aria-label="Facebook">
+          <img src="imagen/faebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com/sweetbites" target="_blank" aria-label="Instagram">
+          <img src="imagen/insta.jpg" alt="Instagram">
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> candyland — Todos los derechos reservados 🍰</p>
+  </div>
+</footer>
+</body>
+</html>
+
+  <script>
+// === Logo recarga ===
+  const logo = document.getElementById("logo-link");
+  if (logo) {
+    logo.addEventListener("click", e => {
+      e.preventDefault();
+      window.location.reload();
+    });
+  }
+  
+  const cartBtn = document.getElementById('cart-btn');
+
+  cartBtn.addEventListener('click', () => {
+    // Redirige al carrito
+    window.location.href = 'carrito.html';
+  });
+
+  const hamburger = document.getElementById('hamburger');
+  const sideNav = document.getElementById('sideNav');
+  const sideLabel = document.getElementById('sideLabel');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    sideNav.classList.toggle('open');
+    document.body.classList.toggle('menu-open');
+
+    // Muestra o esconde la etiqueta
+    if (sideNav.classList.contains('open')) {
+      sideLabel.classList.add('show');
+      sideLabel.textContent = "Menu";
+    } else {
+      sideLabel.classList.remove('show');
+    }
+  });
+
+  // Cerrar el menú al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    if (
+      !sideNav.contains(e.target) &&
+      !hamburger.contains(e.target) &&
+      sideNav.classList.contains('open')
+    ) {
+      sideNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      sideLabel.classList.remove('show');
+      document.body.classList.remove('menu-open');
+    }
+  });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrito Avanzado - CandyLand</title>
+<link rel="stylesheet" href="css/candyland.css">
+<link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+<a href="candyland.html" class="back-button">⬅️ Volver al inicio</a>
+<br><br>
+<h1>🛒 Tu Carrito</h1>
+<br><br>
+<div class="total-container" id="total-container"></div>
+<div style="text-align:center; margin-top:15px;">
+    <button class="vaciar-btn" onclick="vaciarCarrito()">🗑️ Vaciar Carrito</button>
+    <button class="comprar-btn" onclick="comprar()">🎉 Comprar</button>
+</div>
+<br><br>
+<div class="main-container">
+    <!-- Contenedor del carrito -->
+    <div id="carrito-contenedor"></div>
+
+    <!-- Formulario de pago -->
+    <div class="payment-form">
+        <h2>Métodos de Pago</h2>
+        <button class="payment-btn" onclick="alert('Redirigiendo a pago con Tarjeta...')">💳 Tarjeta</button>
+        <button class="payment-btn" onclick="alert('Redirigiendo a pago con PayPal...')">🅿️ PayPal</button>
+        <button class="payment-btn" onclick="alert('Redirigiendo a pago con Transferencia...')">🏦 Transferencia</button>
+
+        <h3>Dirección de Envío</h3>
+        <label for="direccion">Dirección:</label>
+        <input type="text" id="direccion" placeholder="Calle, número, colonia">
+        <label for="municipio">Municipio:</label>
+        <input type="text" id="municipio" placeholder="Ej. Santa Tecla">
+        <label for="departamento">Departamento:</label>
+        <select id="departamento">
+            <option value="">Selecciona un departamento</option>
+            <option value="Ahuachapán">Ahuachapán</option>
+            <option value="Santa Ana">Santa Ana</option>
+            <option value="Sonsonate">Sonsonate</option>
+            <option value="Chalatenango">Chalatenango</option>
+            <option value="La Libertad">La Libertad</option>
+            <option value="Cuscatlán">Cuscatlán</option>
+            <option value="La Paz">La Paz</option>
+            <option value="Cabañas">Cabañas</option>
+            <option value="San Vicente">San Vicente</option>
+            <option value="Usulután">Usulután</option>
+            <option value="San Miguel">San Miguel</option>
+            <option value="Morazán">Morazán</option>
+            <option value="La Unión">La Unión</option>
+            <option value="San Salvador">San Salvador</option>
+        </select>
+    </div>
+</div>
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Sección de contacto -->
+    <div class="footer-section">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: Calle Dulce #45, Ciudad Repostera</p>
+      <p>📞 Tel: +503 7890-1234</p>
+      <p>✉️ Email: contacto@candyland.com</p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-icons">
+        <a href="https://wa.me/50378901234" target="_blank" aria-label="WhatsApp">
+          <img src="imagen/wattsap.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@sweetbites" target="_blank" aria-label="TikTok">
+          <img src="imagen/tiktok.jpg" alt="TikTok">
+        </a>
+        <a href="https://facebook.com/sweetbites" target="_blank" aria-label="Facebook">
+          <img src="imagen/faebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com/sweetbites" target="_blank" aria-label="Instagram">
+          <img src="imagen/insta.jpg" alt="Instagram">
+        </a>
+        
+      </div>
+    </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> candyland — Todos los derechos reservados 🍰</p>
+  </div>
+</footer>
+<script>
+// Obtener carrito del localStorage
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+const contenedor = document.getElementById("carrito-contenedor");
+const totalContainer = document.getElementById("total-container");
+
+// Mostrar carrito con cantidad editable
+function mostrarCarrito() {
+    contenedor.innerHTML = "";
+    let total = 0;
+
+    carrito.forEach((item, index) => {
+        total += item.precio * item.cantidad;
+
+        const div = document.createElement("div");
+        div.classList.add("carrito-item");
+        div.innerHTML = `
+            <img src="${item.imagen}" alt="${item.nombre}">
+            <div class="info">
+                <h3>${item.nombre}</h3>
+                <p>${item.descripcion}</p>
+                <p class="precio">$${item.precio.toFixed(2)}</p>
+                Cantidad: <input type="number" min="1" value="${item.cantidad}" onchange="actualizarCantidad(${index}, this.value)">
+            </div>
+            <button class="delete-btn" onclick="eliminarProducto(${index})">❌</button>
+        `;
+        contenedor.appendChild(div);
+    });
+
+    totalContainer.textContent = `Total: $${total.toFixed(2)}`;
+}
+
+// Actualizar cantidad
+function actualizarCantidad(index, cantidad) {
+    carrito[index].cantidad = parseInt(cantidad);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+// Eliminar producto
+function eliminarProducto(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+// Vaciar carrito
+function vaciarCarrito() {
+    carrito = [];
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+// Comprar
+function comprar() {
+    if(carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+    alert("🎉 ¡Felicidades por tu compra!");
+    carrito = [];
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+// Inicializar
+mostrarCarrito();
+</script>
+
+</body>
+</html>

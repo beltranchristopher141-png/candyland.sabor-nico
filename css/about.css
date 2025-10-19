@@ -1,0 +1,255 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #fdfdfd;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffebf0;
+  padding: 15px 20px;
+}
+
+.header .logo img {
+  height: 50px;
+}
+
+.search-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.search-wrap input {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.search-wrap button {
+  padding: 6px 12px;
+  background-color: #4fcf7f;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.about-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.intro h1 {
+  text-align: center;
+  color: #ff4fa8;
+}
+
+.intro p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.vision-mission {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.vision, .mission {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1 1 45%;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.vision h2, .mission h2 {
+  color: #ff4fa8;
+}
+
+.team {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 15px;
+  background: #ffebf0;
+  color: #333;
+}
+
+/* =============== ESTILOS MENÚ =============== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Checkbox oculto */
+#menu-toggle {
+  display: none;
+}
+
+/* Ícono de hamburguesa */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  width: 35px;
+  height: 25px;
+  justify-content: space-between;
+  position: fixed;
+  top: 20px;
+  right: 20px; /* cambiado: antes estaba left */
+  z-index: 2000;
+}
+
+.hamburger span {
+  display: block;
+  height: 4px;
+  background: #ff4dd2;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+/* Menú lateral (desde la derecha) */
+.nav {
+  position: fixed;
+  top: 0;
+  right: -250px; /* cambiado: antes era left */
+  width: 250px;
+  height: 100%;
+  background: linear-gradient(180deg, #ff9ff3, #c56cf0);
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2); /* sombra invertida */
+  transition: right 0.4s ease;
+  padding-top: 80px;
+  z-index: 1500;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  margin: 20px 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  display: block;
+  transition: background 0.3s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mostrar menú al activar checkbox */
+#menu-toggle:checked ~ .nav {
+  right: 0; /* cambiado: antes era left */
+}
+
+/* Animación del ícono cuando se abre */
+#menu-toggle:checked + .hamburger span:nth-child(1) {
+  transform: rotate(-45deg) translateY(8px);
+}
+#menu-toggle:checked + .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+#menu-toggle:checked + .hamburger span:nth-child(3) {
+  transform: rotate(45deg) translateY(-8px);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .hamburger {
+    right: 30px; /* cambiado: antes era left */
+    top: 25px;
+  }
+  .nav {
+    width: 280px;
+  }
+}
+.empresa-historia {
+  background-color: #fff0f5;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empresa-historia h2 {
+  font-size: 2rem;
+  color: #d13030;
+  margin-bottom: 20px;
+}
+
+.empresa-historia p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+}
+
+.historia-img {
+  margin-top: 20px;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  display: block;
+  position: relative;
+  animation: shine 2s infinite;
+}
+
+/* Animación de brillo */
+@keyframes shine {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Opcional: también brillo en el texto */
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d13030;
+  background: linear-gradient(90deg, #fff, #ffecb3, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shine 2s infinite;
+}
+
+@keyframes text-shine {
+  0%, 100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}

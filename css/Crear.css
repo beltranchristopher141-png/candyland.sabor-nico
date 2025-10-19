@@ -1,0 +1,340 @@
+/* ==================== ESTILOS GENERALES ==================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff0fa, #fce4ff);
+  color: #5a2a78;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ==================== HEADER ==================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #c47cf2;
+  padding: 10px 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header .logo img {
+  width: 50px;
+  margin-right: 10px;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ==================== BUSCADOR ==================== */
+.search-wrap {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 25px;
+  padding: 5px 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.search-wrap input {
+  border: none;
+  outline: none;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  width: 180px;
+}
+
+.search-wrap button {
+  background: #d984ff;
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.search-wrap button:hover {
+  background: #b45cf0;
+  transform: scale(1.05);
+}
+
+/* ==================== TÍTULO DE PÁGINA ==================== */
+.page-title {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.page-title h1 {
+  color: #a24ff0;
+  text-shadow: 1px 1px 3px #f0c0ff;
+}
+
+/* ==================== CONTENEDOR DEL CREADOR ==================== */
+.creator-container {
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  text-align: center;
+}
+
+.creator-container h2 {
+  color: #7e3fbf;
+}
+
+.creator-container label {
+  display: block;
+  margin-top: 15px;
+  color: #5a2a78;
+  font-weight: 600;
+}
+
+.creator-container select,
+.creator-container input[type="color"] {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #dcb0ff;
+  background: #f9ecff;
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* ==================== PREVIEW ==================== */
+.preview {
+  margin-top: 25px;
+  background: #fef6ff;
+  border-radius: 20px;
+  padding: 20px;
+  border: 2px solid #e2b8ff;
+}
+
+.sweet-preview img {
+  width: 150px;
+  transition: transform 0.4s;
+}
+
+.sweet-preview img:hover {
+  transform: scale(1.1);
+}
+
+#sweetDescription {
+  margin-top: 10px;
+  color: #7a4e9e;
+}
+
+/* ==================== BOTONES ==================== */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.buttons button {
+  background: linear-gradient(135deg, #e7b6ff, #d88aff);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.buttons button:hover {
+  background: linear-gradient(135deg, #cf74ff, #b74dff);
+  transform: scale(1.05);
+}
+
+/* ==================== DULCES DE USUARIOS ==================== */
+.user-sweets {
+  margin: 50px auto;
+  text-align: center;
+  background: #fff7ff;
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.user-sweets h2 {
+  color: #b45cf0;
+}
+
+.sweets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.sweet-card {
+  background: white;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sweet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(176, 91, 255, 0.2);
+}
+
+.sweet-card img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.sweet-card button {
+  margin-top: 10px;
+  background: #d88aff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sweet-card button:hover {
+  background: #b24cff;
+}
+
+/* ==================== DESCRIPCIÓN EMERGENTE ==================== */
+.descripcion-producto {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #d9a5ff;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 400px;
+  margin: 20px auto;
+  display: none;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.descripcion-producto button {
+  margin-top: 10px;
+  background: #b45cf0;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.descripcion-producto button:hover {
+  background: #8b35d1;
+}
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+  background: #c47cf2;
+  color: rgb(0, 0, 0);
+  padding: 30px 10px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.site-footer h3 {
+  color: #000000;
+}
+
+.social-icons img {
+  width: 25px;
+  margin: 5px;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .search-wrap {
+    margin-top: 10px;
+  }
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  display: block;
+  position: relative;
+  animation: shine 2s infinite;
+}
+
+/* Animación de brillo */
+@keyframes shine {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Opcional: también brillo en el texto */
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d13030;
+  background: linear-gradient(90deg, #fff, #ffecb3, #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shine 2s infinite;
+}
+
+@keyframes text-shine {
+  0%, 100% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+}
+
+  .creator-container {
+    width: 90%;
+  }
+}
+#cart-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff69b4;
+  color: #fff;
+  font-size: 2rem;
+  padding: 15px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 1000;
+}
+
+#cart-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}

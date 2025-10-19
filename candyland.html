@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SweetBites - Inicio</title>
+  <link rel="stylesheet" href="css/candyland.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="icon" href="imagen/candy logo.png">
+</head>
+<body>
+  <!-- MENÚ SUPERIOR -->
+  <nav class="menu-links" id="menuLinks">
+      <a href="juego.html">juego</a>
+      <a href="cuenta.html">Cuenta</a>
+      <a href="contact.html">Contacto</a>
+    </nav>
+  <!-- HEADER -->
+  <header class="header">
+  <!-- LOGO -->
+  <div class="logo">
+    <a href="#" id="logo-link" class="brand">
+      <img src="imagen/candy logo.png" alt="CandyLand Logo">
+      <span class="brand-name">CandyLand</span>
+    </a>
+  </div>
+  <!-- BÚSQUEDA -->
+  <div class="search-wrap" id="product-search">
+    <input id="nav-search" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+    <button id="search-btn">Buscar</button>
+  </div>
+
+  <!-- HAMBURGER -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<!-- PANEL LATERAL HAMBURGUESA -->
+<nav class="side-nav" id="sideNav">
+  <a href="candyland.html" class="nav-icon">
+    <span class="icon">🏠</span>
+    <span class="label">Inicio</span>
+  </a>
+  <a href="about.html" class="nav-icon">
+    <span class="icon">👩‍🍳</span>
+    <span class="label">Nosotros</span>
+  </a>
+  <a href="products.html" class="nav-icon">
+    <span class="icon">🍰</span>
+    <span class="label">Productos</span>
+  </a>
+  <a href="Crear.html" class="nav-icon">
+    <span class="icon">🍭</span>
+    <span class="label">Crear</span>
+  </a>
+  <a href="contact.html" class="nav-icon">
+    <span class="icon">📞</span>
+    <span class="label">Contacto</span>
+  </a>
+  <a href="cuenta.html" class="nav-icon">
+    <span class="icon">👤</span>
+    <span class="label">Registrarse</span>
+  </a>
+  <a href="juego.html" class="nav-icon">
+    <span class="icon">🎮</span>
+    <span class="label">Juego</span>
+  </a>
+</nav>
+
+<!-- NOMBRE DEL CATÁLOGO (opcional) -->
+<div class="side-label" id="sideLabel"></div>
+
+   
+  </header>
+
+<!-- CONTENIDO PRINCIPAL -->
+  <main class="container">
+    <section class="intro">
+      <h1>Bienvenidos a CandyLand</h1>
+      <p>Delicias hechas con amor — pasteles, postres y dulces para cada ocasión.</p>
+    </section>
+<br><br>
+  <!-- CARRUSEL -->
+  <section class="carousel" aria-label="Galería principal">
+    <div class="carousel-track" id="carousel-track">
+      <div class="slide"><img src="imagen/carrusel1.jpg" alt="Dulce 1"><div class="slide-caption">Pasteles artesanales</div></div>
+      <div class="slide"><img src="imagen/carrusel2.jpg" alt="Dulce 2"><div class="slide-caption">Cupcakes y más</div></div>
+      <div class="slide"><img src="imagen/carrusel3.jpg" alt="Dulce 3"><div class="slide-caption">Repostería creativa</div></div>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </section>
+
+    <section class="cards-section" id="featured">
+  <h2>Libros de cocina destacados</h2>
+  <br><br>
+  <div class="cards" id="product-grid">
+
+    <!-- Tarjeta 1 -->
+    <div class="card">
+      <a href="https://downloads.ctfassets.net/fqfkufria9xc/63C5jrkZXzArjWd0mNvZA6/da64aea1d7f69b6c2ad8a013f1437d7b/RECETAS-PARA-EL-DIA-A-DIA-Descargable.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro 1.jpg" alt="Libro de Cocina 1">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Cocina Fácil para Principiantes</h3>
+        <p class="price">$18.99</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="card">
+      <a href="https://www.terrazacarmona.com/pdf/Libro%20recetas%20Postres.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro2.jpg" alt="Libro de Cocina 2">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Repostería Creativa</h3>
+        <p class="price">$22.50</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="card">
+      <a href="https://www.oberonlibros.com/primer_capitulo/postres-para-todos.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro3.webp" alt="Libro de Cocina 3">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Recetas Internacionales</h3>
+        <p class="price">$25.00</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="card">
+      <a href="https://mundopasteleria.com/wp-content/uploads/2019/11/Recetas100Gratis.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro4.webp" alt="Libro de Cocina 4">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Vegetariano y Saludable</h3>
+        <p class="price">$19.75</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 5 -->
+    <div class="card">
+      <a href="https://escuelasdigitalescampesinas.org/apc-aa-files/75919406f871ca9f306c742cc682daaf/brblaa1383841.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro5.jpg" alt="Libro de Cocina 5">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Postres Irresistibles</h3>
+        <p class="price">$21.00</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+    <!-- Tarjeta 6 -->
+    <div class="card">
+      <a href="https://www.kolping.net/wp-content/uploads/2020/06/Recetas-Practicas.pdf" target="_blank">
+        <div class="card-media">
+          <img src="imagen/libro6.jpeg" alt="Libro de Cocina 6">
+        </div>
+      </a>
+      <div class="card-body">
+        <h3>Cocina Rápida y Fácil</h3>
+        <p class="price">$17.50</p>
+        <button class="add-cart" onclick="window.location.href='carrito.html'">🛒 Agregar al carrito</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ <footer class="site-footer">
+  <div class="footer-container">
+    <!-- Sección de contacto -->
+    <div class="footer-section">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: Calle Dulce #45, Ciudad Repostera</p>
+      <p>📞 Tel: +503 7890-1234</p>
+      <p>✉️ Email: contacto@candyland.com</p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-icons">
+        <a href="https://wa.me/50378901234" target="_blank" aria-label="WhatsApp">
+          <img src="imagen/wattsap.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@sweetbites" target="_blank" aria-label="TikTok">
+          <img src="imagen/tiktok.jpg" alt="TikTok">
+        </a>
+        <a href="https://facebook.com/sweetbites" target="_blank" aria-label="Facebook">
+          <img src="imagen/faebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com/sweetbites" target="_blank" aria-label="Instagram">
+          <img src="imagen/insta.jpg" alt="Instagram">
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  <!-- ICONO DEL CARRITO (FLotante) -->
+<div class="chat-icon" id="cart-btn">🛒</div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> candyland — Todos los derechos reservados 🍰</p>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

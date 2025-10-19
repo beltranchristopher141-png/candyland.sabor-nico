@@ -1,0 +1,158 @@
+/* ===== Estilos generales ===== */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #fff0f5;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+h1 {
+    color: #ff69b4;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ===== Contenedor principal ===== */
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* ===== Carrito ===== */
+#carrito-contenedor {
+    flex: 1 1 400px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ===== Tarjeta de producto ===== */
+.carrito-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.carrito-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.carrito-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+.carrito-item .info {
+    flex: 1;
+}
+.carrito-item h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.carrito-item p {
+    margin: 5px 0;
+    color: #666;
+}
+.carrito-item .precio {
+    font-weight: bold;
+    color: #ff69b4;
+}
+.carrito-item input[type=number] {
+    width: 50px;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+/* ===== Botones ===== */
+.delete-btn, .vaciar-btn, .comprar-btn {
+    background: #ff4d6d;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-left: 10px;
+}
+.delete-btn:hover, .vaciar-btn:hover, .comprar-btn:hover {
+    background: #ff85a0;
+}
+
+/* ===== Total ===== */
+.total-container {
+    margin-top: 15px;
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff69b4;
+}
+
+/* ===== Formulario de pago ===== */
+.payment-form {
+    flex: 1 1 300px;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.payment-form h2 {
+    text-align: center;
+    color: #ff69b4;
+}
+.payment-form label {
+    display: block;
+    margin: 10px 0 5px;
+}
+.payment-form input, .payment-form select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Botones de métodos de pago */
+.payment-btn {
+    width: 100%;
+    background: #ff69b4;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.payment-btn:hover {
+    background: #ff85a0;
+}
+.back-button {
+    position: fixed;       /* Fijo en la pantalla */
+    top: 20px;             /* Distancia desde arriba */
+    left: 20px;            /* Distancia desde la izquierda */
+    background: #ff69b4;   /* Color principal */
+    color: white;          /* Texto blanco */
+    padding: 10px 15px;    /* Espaciado interno */
+    border-radius: 12px;   /* Bordes redondeados */
+    text-decoration: none; /* Sin subrayado */
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Sombra */
+    transition: all 0.3s ease;
+    z-index: 1000;         /* Para que esté encima de todo */
+}
+
+.back-button:hover {
+    background: #ff85a0;       /* Cambio de color al pasar el cursor */
+    transform: translateY(-3px) scale(1.05); /* Leve elevación y zoom */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}

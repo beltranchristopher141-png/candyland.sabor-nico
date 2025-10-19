@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - CandyLand</title>
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/candyland.css">
+  <link rel="icon" href="imagen/candy logo.png">
+</head>
+<body>
+<!-- MENÚ SUPERIOR -->
+  <nav class="menu-links" id="menuLinks">
+      <a href="juego.html">juego</a>
+      <a href="cuenta.html">Cuenta</a>
+      <a href="contact.html">Contacto</a>
+    </nav>
+  <header class="header">
+    <!-- LOGO + NOMBRE -->
+    <div class="logo">
+      <a href="#" id="logo-link" class="brand">
+        <img src="imagen/candy logo.png" alt="CandyLand Logo">
+        <span class="brand-name">CandyLand</span>
+      </a>
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="search-wrap" id="product-search">
+      <input id="nav-search" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+      <button id="search-btn">Buscar</button>
+    </div>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Panel lateral hamburguesa -->
+  <nav class="side-nav" id="sideNav">
+    <a href="candyland.html" class="nav-icon">
+      <span class="icon">🏠</span>
+      <span class="label">Inicio</span>
+    </a>
+    <a href="about.html" class="nav-icon">
+      <span class="icon">👩‍🍳</span>
+      <span class="label">Nosotros</span>
+    </a>
+    <a href="products.html" class="nav-icon">
+      <span class="icon">🍰</span>
+      <span class="label">Productos</span>
+    </a>
+    <a href="Crear.html" class="nav-icon">
+      <span class="icon">🍭</span>
+      <span class="label">Crear</span>
+    </a>
+    <a href="contact.html" class="nav-icon">
+      <span class="icon">📞</span>
+      <span class="label">Contacto</span>
+    </a>
+     <a href="cuenta.html" class="nav-icon">
+      <span class="icon">👤</span>
+      <span class="label">Registrarse</span>
+    </a>
+    <a href="juego.html" class="nav-icon">
+      <span class="icon">🎮</span>
+      <span class="label">Juego</span>
+    </a>
+  </nav>
+
+  <!-- Nombre del catálogo -->
+  <div class="side-label" id="sideLabel"></div>
+   
+  </header>
+
+  <!-- MAIN -->
+  <main class="contact-container">
+    <section class="contact-form-section">
+      <h1>Contáctanos</h1>
+      <p>Déjanos tu mensaje y nos pondremos en contacto contigo.</p>
+
+      <form id="contact-form">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="email" placeholder="Tu email" required>
+
+        <label for="message">Mensaje:</label>
+        <textarea id="message" name="message" placeholder="Escribe tu mensaje..." rows="5" required></textarea>
+
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+
+    <section class="contact-map">
+      <h2>Encuéntranos aquí</h2>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.2799146536!2d-74.2598756742974!3d40.69767006481919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xb3c2a1f4e46a1!2sNueva%20York%2C%20EE.%20UU.!5e0!3m2!1ses!2ssv!4v1699980000000!5m2!1ses!2ssv"
+        width="100%"
+        height="400"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-container">
+    <!-- Sección de contacto -->
+    <div class="footer-section">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: Calle Dulce #45, Ciudad Repostera</p>
+      <p>📞 Tel: +503 7890-1234</p>
+      <p>✉️ Email: contacto@candyland.com</p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-icons">
+        <a href="https://wa.me/50378901234" target="_blank" aria-label="WhatsApp">
+          <img src="imagen/wattsap.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://www.tiktok.com/@sweetbites" target="_blank" aria-label="TikTok">
+          <img src="imagen/tiktok.jpg" alt="TikTok">
+        </a>
+        <a href="https://facebook.com/sweetbites" target="_blank" aria-label="Facebook">
+          <img src="imagen/faebook.jpg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com/sweetbites" target="_blank" aria-label="Instagram">
+          <img src="imagen/insta.jpg" alt="Instagram">
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> candyland — Todos los derechos reservados 🍰</p>
+  </div>
+</footer>
+  <script src="js/app.js"></script>
+  <script>
+    
+
+// Fecha automática del footer
+document.getElementById("year").textContent = new Date().getFullYear();
+// === Logo recarga ===
+  const logo = document.getElementById("logo-link");
+  if (logo) {
+    logo.addEventListener("click", e => {
+      e.preventDefault();
+      window.location.reload();
+    });
+  }
+  
+  const hamburger = document.getElementById('hamburger');
+  const sideNav = document.getElementById('sideNav');
+  const sideLabel = document.getElementById('sideLabel');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    sideNav.classList.toggle('open');
+    document.body.classList.toggle('menu-open');
+
+    // Muestra o esconde la etiqueta
+    if (sideNav.classList.contains('open')) {
+      sideLabel.classList.add('show');
+      sideLabel.textContent = "Catálogo 🍬";
+    } else {
+      sideLabel.classList.remove('show');
+    }
+  });
+
+  // Cerrar el menú al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    if (
+      !sideNav.contains(e.target) &&
+      !hamburger.contains(e.target) &&
+      sideNav.classList.contains('open')
+    ) {
+      sideNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      sideLabel.classList.remove('show');
+      document.body.classList.remove('menu-open');
+    }
+  });
+
+  </script>
+</body>
+</html>
